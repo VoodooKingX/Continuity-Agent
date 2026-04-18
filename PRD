@@ -1,0 +1,393 @@
+# Continuity Agent — Product Requirements Document
+
+## 1. Product overview
+
+**Product name:** Continuity Agent
+
+**One-line description:**  
+Continuity Agent is an agentic MVP that prevents critical usage-based workflows from failing by monitoring service risk, evaluating policy constraints, and autonomously choosing whether to wait, buy capacity, reroute, or stop.
+
+**Primary purpose:**  
+The product is designed for the Arc / Circle nanopayments ecosystem and demonstrates how an autonomous agent can keep a workflow alive by making bounded economic decisions in real time.
+
+---
+
+## 2. Problem statement
+
+Modern AI and automation workflows depend on external paid services such as inference APIs, proxies, data providers, storage, or burst compute.
+
+These workflows often fail for simple but costly reasons:
+- credits run out,
+- quotas are exhausted,
+- a provider degrades,
+- nobody notices in time.
+
+Existing tools usually solve only one piece of the problem, such as auto top-up, gateway routing, or budget monitoring. What is missing is a layer that can:
+- understand continuity risk,
+- evaluate policy constraints,
+- make a small economic decision,
+- keep the workflow alive when it is worth doing so.
+
+---
+
+## 3. Product vision
+
+Continuity Agent acts as a lightweight economic decision-maker for critical workflows.
+
+When a workflow is at risk, the agent evaluates:
+- service health,
+- credit or quota remaining,
+- workflow priority,
+- daily budget,
+- allowed actions.
+
+Then it chooses one of four actions:
+- wait,
+- buy capacity,
+- reroute,
+- stop.
+
+Every decision is explained in human language and recorded in an audit trail.
+
+---
+
+## 4. Target users
+
+### Primary user
+**AI builders and technical founders**  
+People running AI workflows, automations, or small infrastructure systems who need continuity without constant manual supervision.
+
+### Secondary user
+**Operations or automation operators**  
+People managing jobs, scrapers, inference pipelines, or service-dependent workflows that can fail silently if no one intervenes.
+
+### Tertiary user
+**Small AI product teams**  
+Teams that want better control over costs, continuity, and fallback behavior without building a full enterprise gateway.
+
+---
+
+## 5. Goals
+
+### Product goals
+- Prevent critical workflows from failing unnecessarily.
+- Make agent decisions bounded, explainable, and auditable.
+- Show a clear relationship between risk, policy, and economic action.
+- Demonstrate a real-world use case for Arc / Circle nanopayments.
+
+### Demo goals
+- Show one workflow entering a risk state.
+- Show the agent detecting that risk.
+- Show the agent taking an action.
+- Show the workflow continuing or stopping based on policy.
+- Show the audit trail explaining what happened.
+
+### Learning goals
+- Build a well-structured MVP with low technical debt.
+- Learn how to design and prompt a Claude Code workflow cleanly.
+- Produce a project that is understandable, documented, and easy to extend.
+
+---
+
+## 6. Non-goals
+
+The MVP will not include:
+- enterprise-grade multi-tenancy,
+- advanced machine learning prediction,
+- a full billing platform,
+- a full wallet infrastructure,
+- many real provider integrations,
+- complex authentication systems,
+- production observability tooling,
+- a large number of workflows.
+
+The goal is not to build a complete platform. The goal is to build a focused, credible demo of agentic continuity management.
+
+---
+
+## 7. Core hypothesis
+
+If a workflow depends on paid services, then an agent can preserve continuity better than a passive dashboard by:
+- detecting risk early,
+- applying budget constraints,
+- taking small economic actions automatically,
+- explaining its decisions clearly.
+
+We believe this is a strong use case for nanopayments and agentic commerce.
+
+---
+
+## 8. MVP scope
+
+The MVP will support:
+
+- 1 workflow type,
+- 2–3 monitored services,
+- 3 predefined demo scenarios,
+- 4 possible agent actions,
+- simulated or minimal payment authorization flow,
+- a visible audit trail,
+- a simple dashboard for understanding state and decisions.
+
+### Recommended workflow type
+An AI inference pipeline with:
+- a primary provider,
+- a backup provider,
+- an emergency provider.
+
+This workflow is a good fit because it is easy to understand, easy to simulate, and naturally dependent on usage-based services.
+
+---
+
+## 9. Main user flow
+
+1. The user opens the dashboard.
+2. The user sees the current workflow and its monitored services.
+3. A service enters a warning or critical state.
+4. The agent evaluates the situation using policy rules.
+5. The agent chooses one action:
+   - wait,
+   - buy capacity,
+   - reroute,
+   - stop.
+6. If needed, the system records a payment authorization or simulated micropayment.
+7. The workflow state is updated.
+8. The audit log shows the full explanation and outcome.
+
+---
+
+## 10. Demo scenarios
+
+### Scenario A — Low balance rescue
+The primary service balance falls below the critical threshold.
+
+Expected behavior:
+- the system detects the issue,
+- the policy engine checks whether spending is allowed,
+- the agent either buys the minimum needed capacity or reroutes,
+- the workflow continues.
+
+### Scenario B — Provider degradation
+The primary provider becomes degraded or unreliable.
+
+Expected behavior:
+- the system detects degradation,
+- the agent reroutes to a backup provider if allowed,
+- the workflow remains operational.
+
+### Scenario C — Budget exhaustion
+A critical event happens, but the policy does not allow any more spending.
+
+Expected behavior:
+- the agent refuses to buy more capacity,
+- the system either waits, reroutes, or stops,
+- the decision is explained clearly.
+
+---
+
+## 11. Product features
+
+### F1. Service monitor
+A UI and domain model that tracks the state of each monitored service.
+
+Should display:
+- service name,
+- health status,
+- remaining balance or quota,
+- unit cost,
+- warning and critical thresholds,
+- possible fallback targets.
+
+### F2. Policy engine
+A rule system that decides whether the agent is allowed to act.
+
+Should include:
+- daily budget limit,
+- per-action spend limit,
+- minimum balance thresholds,
+- allowed actions,
+- reroute preference,
+- stop conditions.
+
+### F3. Decision engine
+The core agent logic that picks the best action.
+
+Should:
+- read the current incident,
+- evaluate policy constraints,
+- compare possible actions,
+- select one action,
+- generate a short human-readable rationale.
+
+### F4. Payment / authorization layer
+A payment abstraction that can be simulated in the MVP and later replaced or extended.
+
+Should:
+- create payment authorization records,
+- track payment state,
+- connect spending to agent decisions,
+- store the resulting action in the audit trail.
+
+### F5. Audit trail
+A visible chronological log that explains everything the agent did.
+
+Should include:
+- risk detected,
+- policy checks,
+- decision made,
+- payment or authorization event,
+- workflow outcome.
+
+### F6. Scenario runner
+A simple way to trigger demo incidents.
+
+Should allow:
+- low balance scenario,
+- provider degradation scenario,
+- budget exhaustion scenario.
+
+---
+
+## 12. User stories
+
+- As a builder, I want to know when a workflow is at risk so I can prevent downtime.
+- As a user, I want the agent to act only within policy so I can trust it.
+- As a user, I want the agent to explain why it spent money so I can understand the trade-off.
+- As a user, I want the system to reroute or stop when spending is not justified.
+- As a demo viewer, I want to understand the problem and solution in under one minute.
+
+---
+
+## 13. Success metrics
+
+### Demo success metrics
+- The full main flow is understandable in under 90 seconds.
+- At least one agent decision is visible and explained clearly.
+- At least one workflow interruption is prevented or handled gracefully.
+- The audit log makes the sequence of events easy to reconstruct.
+
+### Product success metrics
+- Number of incidents handled without human intervention.
+- Time between risk detection and agent action.
+- Amount spent per avoided incident.
+- Number of workflows kept alive by the agent.
+
+---
+
+## 14. Functional requirements
+
+### FR1
+The system must display at least one workflow and at least two monitored services.
+
+### FR2
+The system must detect at least three kinds of risk:
+- low balance,
+- provider degradation,
+- budget exhaustion.
+
+### FR3
+The system must support four agent actions:
+- wait,
+- buy capacity,
+- reroute,
+- stop.
+
+### FR4
+The system must show a policy summary before any action is taken.
+
+### FR5
+The system must show a clear rationale for every decision.
+
+### FR6
+The system must record every meaningful state change in an audit log.
+
+### FR7
+The system must support at least one reproducible demo scenario.
+
+---
+
+## 15. Non-functional requirements
+
+- The MVP must be simple to understand.
+- The code must be modular and easy to extend.
+- The UI must remain responsive and readable.
+- All important actions must be explainable.
+- The architecture must avoid unnecessary complexity.
+- The demo should not depend on fragile external integrations.
+- The project should be easy to build with Claude Code in small steps.
+
+---
+
+## 16. Constraints
+
+- The MVP should be small enough to build quickly.
+- Real integrations are optional and should not block the demo.
+- Simulations are acceptable if they clearly represent the intended flow.
+- The project should avoid overengineering.
+- Business logic should remain separate from UI.
+
+---
+
+## 17. Assumptions
+
+- The user has limited tolerance for complex engineering overhead.
+- The hackathon values clear product thinking and agentic payments.
+- A strong simulation can be enough if it is credible and well explained.
+- A narrow scope will produce a better result than a broad but weak one.
+
+---
+
+## 18. Risks
+
+### Risk 1: The project feels too much like a simple auto top-up tool
+Mitigation:
+- emphasize decision-making, policy, and explanation.
+
+### Risk 2: The project feels too abstract
+Mitigation:
+- anchor the demo in a very concrete workflow, such as AI inference continuity.
+
+### Risk 3: The project becomes too complex
+Mitigation:
+- keep to one workflow, a few services, and one core decision loop.
+
+### Risk 4: The payment layer becomes a distraction
+Mitigation:
+- simulate payments first and keep the economic flow visible and simple.
+
+---
+
+## 19. Out of scope for MVP
+
+The following are out of scope:
+- full enterprise billing logic,
+- advanced analytics,
+- multi-tenant user management,
+- complex role-based access control,
+- many third-party integrations,
+- production-scale observability,
+- complex settlement infrastructure.
+
+These may be explored later, but they are not needed for the hackathon MVP.
+
+---
+
+## 20. Definition of done
+
+The MVP is considered done when:
+
+- the main workflow can enter a risk state,
+- the agent can detect the risk,
+- the agent can choose an action,
+- the system can show a payment or authorization event,
+- the workflow outcome is visible,
+- the audit trail explains everything,
+- the full demo can be shown smoothly in under 90 seconds.
+
+---
+
+## 21. Final product statement
+
+Continuity Agent demonstrates how an autonomous agent can preserve critical workflow continuity by making small, bounded, explainable economic decisions under explicit policy constraints.
+
+It is a focused MVP for the agentic economy era and a credible fit for Arc / Circle nanopayments.
